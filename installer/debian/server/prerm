@@ -1,16 +1,26 @@
 #! /bin/sh
 
+# dpkg runs prerm with "remove" when the package is being removed, but also
+# with "upgrade <new-version>" (and "failed-upgrade", "deconfigure") when it is
+# being replaced.  Only undo our set-up on an actual removal: on an upgrade,
+# deleting config-database.inc and config-roles.inc would throw away the
+# user's database choice, roles and passwords (written by setup.php).
 
-######## Remove file created in local directory by postinst script
+case "$1" in
+    remove)
+        ######## Remove files created in the local directory
 
-[ -e /var/www/html/derbynet/local/default-file-path.inc ] && rm /var/www/html/derbynet/local/default-file-path.inc
-[ -e /var/www/html/derbynet/local/config-database.inc ] && rm /var/www/html/derbynet/local/config-database.inc
-[ -e /var/www/html/derbynet/local/config-roles.inc ] && rm /var/www/html/derbynet/local/config-roles.inc
+        [ -e /var/www/html/derbynet/local/default-file-path.inc ] && rm /var/www/html/derbynet/local/default-file-path.inc
+        [ -e /var/www/html/derbynet/local/config-database.inc ] && rm /var/www/html/derbynet/local/config-database.inc
+        [ -e /var/www/html/derbynet/local/config-roles.inc ] && rm /var/www/html/derbynet/local/config-roles.inc
 
-# If that's all, then remove the local directory, which will otherwise prevent deleting /var/www/html/derbynet
-[ -z "`ls /var/www/html/derbynet/local`" ] && rm -rf /var/www/html/derbynet/local
+        # If that's all, then remove the local directory, which will otherwise prevent deleting /var/www/html/derbynet
+        [ -z "`ls /var/www/html/derbynet/local`" ] && rm -rf /var/www/html/derbynet/local
 
-######## Undo edit to default nginx site
+        ######## Undo edit to default nginx site
 
-sed -i -e '/include derbynet\/location.snippet/ d' /etc/nginx/sites-available/default
+        sed -i -e '/include derbynet\/location.snippet/ d' /etc/nginx/sites-available/default
+        ;;
+esac
 
+exit 0
