@@ -1,0 +1,35 @@
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: derbynet_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./website:/var/www/html:ro
+      - ./config/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./data:/var/lib/derbynet
+    depends_on:
+      - php
+    networks:
+      - derbynet_net
+
+
+  php:
+    image: php:8.6-fpm
+    container_name: derbynet_php
+    volumes:
+      - ./website:/var/www/html:ro
+      - ./data:/var/lib/derbynet
+    restart: always
+    networks:
+      - derbynet_net
+
+
+networks:
+  derbynet_net:
+    driver: bridge # or overlay, depending on your needs
+    ipam:
+      config:
+        - subnet: 10.0.0.0/24 #  A good, separate subnet for your network. Adjust as needed.

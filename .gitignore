@@ -41,3 +41,7 @@ adapter-webrtc/
 .idea
 *.iml
 .DS_Store
+
+#Docker Compose files
+data
+compose.yml
