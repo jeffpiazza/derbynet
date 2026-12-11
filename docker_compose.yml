@@ -23,6 +23,7 @@ services:
     volumes:
       - ./website:/var/www/html:ro
       - ./data:/var/lib/derbynet
+      - ./config/php/php.ini:/usr/local/etc/php/conf.d/derbynet.ini:ro
     restart: always
     networks:
       - derbynet_net
