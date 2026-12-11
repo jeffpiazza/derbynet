@@ -38,3 +38,11 @@ _**PATH_TO_YOUR_REPOSITORY**_ is the path to your local cloned repository.
      --mount type=bind,src=[** PATH TO YOUR REPOSITORY **]\website\,target=/var/www/html,readonly \
      jeffpiazza/derbynet_server   
    ```
+ 
+    OR
+
+    ``` docker compose
+    cp docker_compose.yml compose.yml
+    # Edit ports or configuration as needed
+    docker compose up -d
+    ```
