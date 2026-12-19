@@ -26,13 +26,15 @@ class HeatResult {
       // that the caller will generate a RACE_FINISHED event when all the
       // "results" are in.  This clears the lowest set bit in the mask:
       this.lanemask &= ~(this.lanemask & -this.lanemask);
+      return true;
     } else {
-      return this.setLane_0based(lane - 1, time, place = 0);
+      return this.setLane_0based(lane - 1, time, place);
     }
   }
 
   setLane_0based(lane0, time, place = 0) {
-    if (lane0 >= 0 && lane0 < this.lane_results.length) {
+    if (lane0 >= 0 && lane0 < this.lane_results.length &&
+        this.lane_results[lane0] != null) {
       this.lane_results[lane0] = {time: time, place: place};
       this.lanemask &= ~(1 << lane0);
       return true;
